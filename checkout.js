@@ -59,11 +59,23 @@
     variant: CHECKOUT_VARIANT
   });
 
-  // バンドル購入（Yohaku＋Megrab Studio セット・¥6,980 税込・1回払い）。
+  // バンドル購入（Yohaku＋Megrab Studio セット・1回払い）。
+  // 初回テスター価格 ¥5,980（税込）は 2026-12-31 23:59（日本時間）まで。
+  // 期限後は通常価格 ¥6,980（variant: "standard"）に自動で戻し、ボタン表示も戻す。
   // 完了画面とライセンスキーの表示は Megrab Studio 公式サイト側で行われる（サーバー側仕様）。
+  var BUNDLE_TESTER_DEADLINE = new Date("2026-12-31T23:59:59+09:00").getTime();
+  var bundleIsTester = Date.now() <= BUNDLE_TESTER_DEADLINE;
+  if (!bundleIsTester) {
+    var bundleButton = document.getElementById("bundle-button");
+    if (bundleButton) {
+      bundleButton.textContent = document.documentElement.lang === "en"
+        ? "Buy the bundle - ¥6,980 (tax included)"
+        : "セット ¥6,980（税込）で購入する";
+    }
+  }
   setupBuyButton("bundle-button", "bundle-buy-error", {
     product: "bundle",
     plan: "lifetime",
-    variant: "standard"
+    variant: bundleIsTester ? "tester" : "standard"
   });
 })();
