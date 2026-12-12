@@ -379,6 +379,7 @@ td.em::before {
 .price-tax { margin-left: 6px; font-size: .82rem; font-weight: 600; color: var(--sub); }
 .price-list { margin: 8px 0 0; font-size: .92rem; color: var(--sub); }
 .price-list s { color: #6d7683; }
+.price-tester { margin: 10px 0 0; font-size: 1.05rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .price-term {
   margin: 18px 0 0; padding-top: 16px;
   border-top: 1px solid var(--line); font-size: .86rem; color: var(--text);
