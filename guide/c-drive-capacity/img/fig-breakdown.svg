@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="'Segoe UI','Yu Gothic UI','Hiragino Kaku Gothic ProN',Meiryo,sans-serif">
+<rect width="1200" height="640" fill="#14181f"/>
+<text x="48" y="76" font-size="40" font-weight="700" fill="#e8ebf0">Cドライブ容量の内訳（例）</text>
+<text x="48" y="116" font-size="24" fill="#9aa4b0">※ 数値は説明のための一例です。実際の内訳はPCによって大きく異なります</text>
+<text x="48" y="190" font-size="27" fill="#e8ebf0">ゲーム・アプリ本体</text>
+<rect x="430" y="160" width="600" height="38" rx="8" fill="#7fc7ff"/>
+<text x="1046" y="190" font-size="27" font-weight="700" fill="#e8ebf0">182 GB</text>
+<text x="48" y="262" font-size="27" fill="#e8ebf0">動画・画像などのファイル</text>
+<rect x="430" y="232" width="313" height="38" rx="8" fill="#ff9d6b"/>
+<text x="759" y="262" font-size="27" font-weight="700" fill="#e8ebf0">95 GB</text>
+<text x="48" y="334" font-size="27" fill="#e8ebf0">アプリのキャッシュ</text>
+<rect x="430" y="304" width="138" height="38" rx="8" fill="#6ee7b7"/>
+<text x="584" y="334" font-size="27" font-weight="700" fill="#e8ebf0">42 GB</text>
+<text x="48" y="406" font-size="27" fill="#e8ebf0">Windows本体・システム</text>
+<rect x="430" y="376" width="184" height="38" rx="8" fill="#8b93a1"/>
+<text x="630" y="406" font-size="27" font-weight="700" fill="#e8ebf0">56 GB</text>
+<text x="48" y="478" font-size="27" fill="#e8ebf0">Windows Updateの残骸</text>
+<rect x="430" y="448" width="59" height="38" rx="8" fill="#FFEA00"/>
+<text x="505" y="478" font-size="27" font-weight="700" fill="#e8ebf0">18 GB</text>
+<text x="48" y="550" font-size="27" fill="#e8ebf0">一時ファイル・ごみ箱など</text>
+<rect x="430" y="520" width="39" height="38" rx="8" fill="#9d8cff"/>
+<text x="485" y="550" font-size="27" font-weight="700" fill="#e8ebf0">12 GB</text>
+</svg>

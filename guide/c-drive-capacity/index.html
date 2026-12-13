@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cドライブの容量が勝手に減る原因と対処法 - Yohaku ガイド</title>
+<meta name="description" content="Cドライブの空き容量がいつの間にか減っている原因（Windows Updateの残骸、一時ファイル、アプリのキャッシュ、ゲーム、ダウンロードフォルダ、ごみ箱、復元ポイント）と、Windows標準機能での確認・対処手順を解説します。">
+<meta property="og:title" content="Cドライブの容量が勝手に減る原因と対処法">
+<meta property="og:site_name" content="Yohaku">
+<meta property="og:description" content="Cドライブの空き容量が減る主な原因と、Windows標準機能での確認・対処手順。それでも分からない場合の確認方法まで解説します。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ren9618.github.io/Yohaku/guide/c-drive-capacity/">
+<meta property="og:image" content="https://ren9618.github.io/Yohaku/img/screenshot-main.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../_brand/icon-180.png">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cドライブの容量が勝手に減る原因と対処法",
+  "description": "Cドライブの空き容量が減る主な原因と、Windows標準機能での確認・対処手順の解説。",
+  "image": "https://ren9618.github.io/Yohaku/img/screenshot-main.png",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": { "@type": "Organization", "name": "Rayno Works" },
+  "publisher": { "@type": "Organization", "name": "Rayno Works" },
+  "mainEntityOfPage": "https://ren9618.github.io/Yohaku/guide/c-drive-capacity/"
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../" aria-label="Yohaku 公式サイト トップへ">
+      <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+        <rect width="256" height="256" rx="56" fill="#0E1116"/>
+        <path d="M198.9 140.5A72 72 0 1 1 115.5 57.1" fill="none" stroke="#FFEA00"
+              stroke-width="38" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Yohaku</span>
+    </a>
+    <nav class="site-nav" aria-label="サイト内リンク">
+      <a href="../../#features">特徴</a>
+      <a href="../../#pricing">価格</a>
+      <a href="../../#faq">FAQ</a>
+    </nav>
+    <span class="dev-badge"><span class="dev-dot" aria-hidden="true"></span>販売中</span>
+  </div>
+</header>
+
+<main class="article-main">
+  <div class="container">
+    <article class="article-inner">
+      <p class="article-kicker">ガイド</p>
+      <h1 class="article-title">Cドライブの容量が勝手に減る原因と対処法</h1>
+      <p class="article-meta">2026年12月13日 公開 ／ レイノワークス</p>
+
+      <div class="article-body">
+        <p>「何もしていないのに、Cドライブの空き容量が減っている」。Windowsを使っていると、誰でも一度は経験する現象です。昨日まで50GBあった空きが、いつの間にか20GBになっている。原因が分からないまま容量不足の警告が出ると、不安になりますよね。</p>
+        <p>結論から言うと、ほとんどの場合は故障でもウイルスでもありません。Windowsやアプリが通常の動作の中で作るファイルが、少しずつ積み重なっているだけです。この記事では、容量が減る主な原因と、Windowsの標準機能だけでできる確認・対処手順を順番に解説します。</p>
+
+        <figure class="article-fig">
+          <img src="img/fig-breakdown.svg" alt="Cドライブ容量の内訳の例を示す横棒グラフ。ゲーム・アプリ本体182GB、動画・画像などのファイル95GB、Windows本体・システム56GB、アプリのキャッシュ42GB、Windows Updateの残骸18GB、一時ファイル・ごみ箱など12GB" width="1200" height="640" loading="lazy">
+          <figcaption>Cドライブ容量の内訳（例）。「勝手に減る」分は、キャッシュやUpdateの残骸など、普段目に見えない場所に積み重なります</figcaption>
+        </figure>
+
+        <h2>Cドライブの容量が減る主な原因</h2>
+
+        <h3>1. Windows Updateの残骸</h3>
+        <p>Windows Updateで大型アップデートが適用されると、以前のバージョンに戻せるように旧ファイルが一定期間残されます（<code>C:\Windows.old</code> など）。これが数GB〜数十GBになることがあります。アップデート直後に空き容量が大きく減った場合は、まずこれが候補です。一定期間（通常10日）が過ぎると自動で削除されますが、手動で早めに消すこともできます（後述）。</p>
+
+        <h3>2. 一時ファイル</h3>
+        <p>アプリのインストールや作業中に作られる一時ファイル（テンポラリファイル）は、本来は用が済めば消えるはずのものです。ただ、アプリの異常終了などで消え残りが積み重なることがあります。1つ1つは小さくても、長期間で数GBになることがあります。</p>
+
+        <h3>3. アプリのキャッシュ</h3>
+        <p>ブラウザ、動画編集ソフト、ゲーム、チャットアプリなどは、表示を速くするためにキャッシュ（一時的な保存データ）を溜めます。特に次のようなものは大きくなりがちです。</p>
+        <ul>
+          <li>ブラウザのキャッシュ（画像・動画の一時保存）</li>
+          <li>UnityやAdobe製品など、制作系ソフトのキャッシュ</li>
+          <li>VRChatなど、ゲームがダウンロードしたワールド・アバターのキャッシュ</li>
+          <li>動画編集ソフトのプレビュー用ファイル</li>
+        </ul>
+        <p>キャッシュは基本的に「消しても再生成される」ものですが、どこにあるか分かりにくく、気づかないうちに数十GBになっていることも珍しくありません。</p>
+
+        <h3>4. ゲーム・アプリ本体</h3>
+        <p>最近のゲームは1本で50GB〜100GBを超えるものも多く、数本入れるだけでCドライブの大半を占めます。しかもアップデートのたびに少しずつ増えます。「最近ゲームを入れた覚えはないのに減っている」場合でも、既存ゲームのアップデートで増えていることがあります。</p>
+
+        <h3>5. ダウンロードフォルダ</h3>
+        <p>インストーラー、zipファイル、画像、動画など、ダウンロードしたものがそのまま溜まりやすい場所です。用が済んだインストーラーが何年分も残っている、というのはよくある話です。</p>
+
+        <h3>6. ごみ箱</h3>
+        <p>ファイルを削除しても、ごみ箱に入っている間は容量を占有し続けます。大きな動画ファイルなどを消したつもりでも、ごみ箱を空にしていないと空き容量は増えません。</p>
+
+        <h3>7. 復元ポイント・システム関連</h3>
+        <p>Windowsはシステムの復元ポイント（不具合時に戻すための保存データ）を作成します。これも数GB単位になることがあります。また、休止状態用のファイル（hiberfil.sys）や仮想メモリ（pagefile.sys）も、環境によっては数GB〜十数GBを占めます。これらはWindowsの正常な動作に必要なものなので、無理に消そうとしない方が安全です。</p>
+
+        <h2>Windows標準機能での確認・対処手順</h2>
+        <p>まずは追加ソフトなしでできることから確認しましょう。多くの場合はこれで十分です。</p>
+
+        <figure class="article-fig">
+          <img src="img/fig-flow.svg" alt="容量が減ったときの確認の流れ。1. 設定のストレージで内訳を見る、2. ディスククリーンアップや一時ファイル削除、3. それでも分からない部分を確認する" width="1200" height="520" loading="lazy">
+          <figcaption>確認の流れ。まず標準機能で大まかに特定し、整理するのが基本です</figcaption>
+        </figure>
+
+        <h3>手順1: 設定の「ストレージ」で内訳を見る</h3>
+        <ol>
+          <li>「設定」を開く</li>
+          <li>「システム」→「ストレージ」を開く</li>
+          <li>「インストールされているアプリ」「一時ファイル」「ドキュメント」など、カテゴリ別の容量が表示される</li>
+        </ol>
+        <p>ここで「一時ファイル」が大きいのか、「アプリ」が大きいのか、大まかな当たりが付きます。Cドライブ以外のドライブも、この画面から切り替えて確認できます。</p>
+
+        <h3>手順2: 一時ファイルを削除する</h3>
+        <ol>
+          <li>「設定」→「システム」→「ストレージ」→「一時ファイル」を開く</li>
+          <li>項目ごとの容量を確認し、削除してよいものにチェックを入れる</li>
+          <li>「ファイルの削除」を実行する</li>
+        </ol>
+        <p>「Windows Updateのクリーンアップ」や「以前のWindowsのインストール」もここに表示されます。以前のバージョンに戻す予定がなければ、これらを消すことで大きく空きが増えることがあります。なお、<code>Windows.old</code> フォルダをエクスプローラーから直接消そうとすると権限エラーになるため、この画面から削除するのが正しい方法です。</p>
+
+        <h3>手順3: ディスククリーンアップを使う</h3>
+        <p>従来からある「ディスククリーンアップ」でも同じことができます。スタートメニューで「ディスク クリーンアップ」と検索して起動し、ドライブを選んで「システムファイルのクリーンアップ」を実行すると、Update関連の項目も含めて整理できます。設定画面の方法とやっていることはほぼ同じなので、どちらか使いやすい方で構いません。</p>
+
+        <h3>手順4: ダウンロードフォルダとごみ箱を見直す</h3>
+        <p>ダウンロードフォルダをサイズ順に並べ替え（エクスプローラーの表示を「詳細」にして「サイズ」列で並べ替え）、不要なインストーラーやzipを削除します。削除後はごみ箱を空にするのを忘れずに。</p>
+
+        <h3>手順5: 大きいアプリ・ゲームをアンインストール／移動する</h3>
+        <p>「設定」→「アプリ」→「インストールされているアプリ」でサイズ順に並べ替えると、容量の大きい順に確認できます。使っていないゲームはアンインストール、Steamのゲームはライブラリフォルダを別ドライブへ移動する、といった対処が有効です。</p>
+
+        <h2>それでも「何が容量を食っているか分からない」場合</h2>
+        <p>標準機能で大まかな内訳は分かりますが、限界もあります。たとえば「一時ファイル 30GB」と表示されても、その中身がどのアプリの何なのかまでは分かりません。エクスプローラーでフォルダを1つずつ開いてサイズを確認する方法もありますが、フォルダ名が英数字の羅列だったり、深い階層にあったりすると、「これは何のデータで、消してよいのか」が判断できません。</p>
+        <p>こういうときに便利なのが、容量を「フォルダ名」ではなく「用途・ゲーム名」で表示するツールです。当サイトで開発している <a href="../../">Yohaku（よはく）</a> は、そのためのWindows用ディスク容量ビューアです。</p>
+        <ul>
+          <li>全ドライブを横断して、ゲーム名・用途別に容量を表示（Steamのゲームはタイトル名で分かります）</li>
+          <li>再生成可能なキャッシュなどには「安全度タグ」が付き、「消しても大丈夫そうか」の目安がつかめます</li>
+          <li>Windows本体などのシステム領域は別枠に分離されるので、自分のファイルで使っている容量と混ざりません</li>
+          <li>不要な項目はその場でゴミ箱へ移動できます（完全削除はしません）</li>
+        </ul>
+        <p>価格は買い切り ¥1,980（税込）で、全機能を7日間無料で試せる体験版があります。まずは体験版で自分のPCの内訳を確認して、必要だと思ったら購入する、という使い方ができます。</p>
+        <p>もちろん、標準機能の確認で原因が分かり、容量も確保できたなら、それで十分です。ツールが必要になるのは、「内訳は見えたけれど、中身の正体が分からない」「ゲームやキャッシュがどこにどれだけあるか一目で知りたい」という場合です。</p>
+        <p><a class="btn" href="../../">Yohaku公式サイトで詳細を見る</a></p>
+
+        <h2>まとめ</h2>
+        <ul>
+          <li>Cドライブの容量が勝手に減る主な原因は、Windows Updateの残骸、一時ファイル、アプリのキャッシュ、ゲーム本体、ダウンロードフォルダ、ごみ箱、復元ポイントなど</li>
+          <li>まずは「設定」→「システム」→「ストレージ」で内訳を確認し、一時ファイルの削除から始めるのが基本</li>
+          <li>ダウンロードフォルダの見直しとごみ箱を空にすることも忘れずに</li>
+          <li>それでも中身の正体が分からない場合は、用途・ゲーム名で容量を表示するツールの出番</li>
+        </ul>
+        <p>容量不足は、原因さえ分かれば対処できることがほとんどです。慌てて必要なファイルを消してしまう前に、まずは内訳の確認から始めてみてください。</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-dev">
+      開発: <a href="https://ren9618.github.io/" rel="noopener">レイノワークス（Rayno Works）</a>
+      ／ お問い合わせ: <a href="mailto:support@mikumiku.online">support@mikumiku.online</a>
+    </p>
+    <ul class="footer-links">
+      <li><a href="../../">Yohaku公式サイト</a></li>
+      <li><a href="../../terms/">利用規約</a></li>
+      <li><a href="../../privacy/">プライバシーポリシー</a></li>
+      <li><a href="../../tokushoho/">特定商取引法に基づく表記</a></li>
+      <li><a href="https://ren9618.github.io/#creator-program" rel="noopener">レビュー用ライセンス提供（Creator Program）</a></li>
+    </ul>
+    <p class="copyright">© 2026 Rayno Works (Ren9618)</p>
+  </div>
+</footer>
+
+</body>
+</html>
