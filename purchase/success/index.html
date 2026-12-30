@@ -44,7 +44,7 @@
         <code class="license-key" id="license-key"></code>
         <button type="button" class="copy-btn" id="copy-btn">コピー</button>
       </div>
-      <p class="done-note">※ キーはメールでも送付済みです。</p>
+      <p class="done-note" id="email-status"></p>
       <p class="done-guide">アプリのライセンス入力欄にこのキーを貼り付けてください。</p>
       <div class="done-actions">
         <a class="btn" href="https://github.com/Ren9618/Yohaku/releases/latest/download/Yohaku-Setup.exe">インストーラー版（推奨）をダウンロード</a>
@@ -78,18 +78,19 @@
   var cardEl = document.getElementById("done-card");
   var keyEl = document.getElementById("license-key");
   var copyBtn = document.getElementById("copy-btn");
+  var emailStatus = document.getElementById("email-status");
 
   // 汎用表示（session_id 無し・product 不一致・照会失敗時）
   function showGeneric() {
-    titleEl.textContent = "購入ありがとうございます";
-    leadEl.textContent = "ライセンスキーはメールでお送りしています。届いたメールに記載のキーを、アプリのライセンス入力欄に入力してください。";
+    titleEl.textContent = "購入内容を確認できませんでした";
+    leadEl.textContent = "決済がお済みの場合は、しばらく待ってから購入完了ページを開き直してください。";
     cardEl.hidden = true;
   }
 
   // キー発行待ちのフォールバック表示
   function showPending() {
-    titleEl.textContent = "購入ありがとうございます";
-    leadEl.textContent = "ただいまライセンスキーを発行処理中です。キーはメールでも送付されますので、しばらく待ってからメールをご確認ください。";
+    titleEl.textContent = "ライセンスの発行を確認中です";
+    leadEl.textContent = "しばらく待ってからページを再読み込みしてください。";
     cardEl.hidden = true;
   }
 
@@ -97,11 +98,14 @@
     titleEl.textContent = "購入が完了しました";
     leadEl.textContent = "Yohakuをご購入いただきありがとうございます。";
     keyEl.textContent = data.licenseKey;
+    emailStatus.textContent = data.emailSentAt
+      ? "キーはメールでも送付済みです。"
+      : "メールの送信はまだ確認できていません。この画面のキーを保存してください。";
     cardEl.hidden = false;
   }
 
   function poll(sessionId, attempt) {
-    fetch(ENDPOINT + "?session_id=" + encodeURIComponent(sessionId))
+    fetch(ENDPOINT + "?session_id=" + encodeURIComponent(sessionId), { cache: "no-store" })
       .then(function (res) {
         if (res.status === 404) {
           // Webhook 発行待ちの可能性 → リトライ
@@ -120,9 +124,16 @@
       })
       .then(function (data) {
         if (!data) return; // リトライ予約済み
-        // product が yohaku 以外のセッションはキーを表示しない
-        if (data && data.licenseKey && data.product === "yohaku") {
+        if (data.product !== "yohaku") {
+          showGeneric();
+        } else if (data.status === "revoked" || data.status === "expired") {
+          titleEl.textContent = "このライセンスは無効です";
+          leadEl.textContent = "この購入に紐づくライセンスキーはご利用いただけません。";
+          cardEl.hidden = true;
+        } else if (data.status === "active" && typeof data.licenseKey === "string" && data.licenseKey.trim()) {
           showSuccess(data);
+        } else if (data.status === "pending") {
+          showPending();
         } else {
           showGeneric();
         }
